@@ -1,0 +1,33 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "City Breaks";
+}
+
+<h1 class="mb-4">Available City Breaks</h1>
+
+@if (!Model.Cities.Any())
+{
+    <div class="alert alert-info">Nenhuma cidade disponível ainda.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var city in Model.Cities)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a asp-page="/CityDetails" asp-route-name="@city.Name">@city.Name</a>
+                        </h5>
+                        <p class="card-text text-muted">@city.Country.CountryName (@city.Country.CountryCode)</p>
+                    </div>
+                    <div class="card-footer">
+                        <a asp-page="/CityDetails" asp-route-name="@city.Name" class="btn btn-sm btn-outline-primary">Ver detalhes</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
